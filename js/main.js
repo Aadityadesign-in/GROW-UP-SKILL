@@ -1,26 +1,41 @@
 
 // GROW UP SKILL - Main JavaScript
 
-// MOBILE NAVIGATION
+
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
+const navActions = document.querySelector(".nav-actions");
 
 if (menuBtn && navLinks) {
-  menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
 
-    menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+
+    navActions?.classList.toggle("active", isOpen);
+
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
     menuBtn.textContent = isOpen ? "✕" : "☰";
   });
 
   navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.textContent = "☰";
+      navLinks.classList.remove("active");
+      navActions?.classList.remove("active");
+
       menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
+      menuBtn.textContent = "☰";
     });
   });
+
 }
+
 
 
 // FAQ ACCORDION
