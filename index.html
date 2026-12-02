@@ -29,38 +29,47 @@
 
 <body>
 
+
 <!-- HEADER -->
 <header class="header">
   <div class="container navbar">
 
-    <a href="#home" class="brand">
+    <!-- LOGO -->
+    <a href="index.html" class="brand">
       <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
     </a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
-      ☰
-    </button>
-
+    <!-- DESKTOP NAVIGATION -->
     <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
+      <a href="index.html">Home</a>
       <a href="courses.html">Courses</a>
       <a href="plans.html">Plans</a>
       <a href="about.html">About Us</a>
       <a href="contact.html">Contact</a>
     </nav>
 
+    <!-- DESKTOP ACTIONS -->
     <div class="nav-actions">
-      <a href="contact.html" class="btn btn-outline login-btn">Get Started</a>
+      <a href="contact.html" class="btn btn-outline">Get Started</a>
+      <a href="login.html" class="btn btn-outline">Login</a>
+      <a href="signup.html" class="btn btn-primary">Register</a>
     </div>
 
-   <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline login-btn">Login</a>
-      
-      <a href="signup.html" class="btn btn-outline login-btn">Register</a>
-    </div>
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      class="mobile-menu-btn"
+      id="menuBtn"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks"
+      type="button"
+    >
+      ☰
+    </button>
 
   </div>
 </header>
+
 
 
 <main>
@@ -389,12 +398,7 @@
 
     <div class="why-visual reveal">
       <div class="why-circle">
-        <span>GUS</span>
-        <strong>LEARN</strong>
-        <i>✦</i>
-        <strong>PRACTICE</strong>
-        <i>✦</i>
-        <strong>GROW</strong>
+        <img src="assets/icons/icon-192.png" alt="GROW UP SKILL Logo">
       </div>
     </div>
 
@@ -482,7 +486,7 @@
           <span>✉</span>
           <div>
             <strong>Email</strong>
-            <p>Add your official email address</p>
+            <p>krishgaurav2007@gmail.com</p>
           </div>
         </div>
 
@@ -490,7 +494,7 @@
           <span>☎</span>
           <div>
             <strong>Phone / WhatsApp</strong>
-            <p>Add your official contact number</p>
+            <p>+91 9135766040</p>
           </div>
         </div>
 
@@ -498,7 +502,7 @@
           <span>⌖</span>
           <div>
             <strong>Location</strong>
-            <p>Add your official business location</p>
+            <p>India</p>
           </div>
         </div>
       </div>
