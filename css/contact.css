@@ -1,0 +1,465 @@
+
+/* GROW UP SKILL - CONTACT PAGE */
+
+.gus-contact-header {
+  min-height: 78px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #07152d;
+  border-bottom: 1px solid rgba(233,184,76,.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.gus-contact-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.gus-contact-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gus-contact-brand b {
+  color: #e9b84c;
+}
+
+.gus-contact-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.gus-contact-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.gus-contact-nav a:hover,
+.gus-contact-nav a.active {
+  color: #e9b84c;
+}
+
+.gus-contact-menu-btn {
+  display: none;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.gus-contact-hero {
+  padding: 85px 7%;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(233,184,76,.18), transparent 55%),
+    #07152d;
+}
+
+.gus-contact-label {
+  color: #bd8b22;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.gus-contact-hero .gus-contact-label,
+.gus-contact-cta .gus-contact-label {
+  color: #e9b84c;
+}
+
+.gus-contact-hero h1 {
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 0 0 16px;
+}
+
+.gus-contact-hero h1 span,
+.gus-contact-info h2 span,
+.gus-contact-faq h2 span {
+  color: #e9b84c;
+}
+
+.gus-contact-hero p {
+  color: #c1ccdc;
+  max-width: 620px;
+  line-height: 1.8;
+  margin: auto;
+}
+
+/* MAIN CONTACT AREA */
+
+.gus-contact-section {
+  padding: 80px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  background: #f5f7fb;
+}
+
+.gus-contact-info h2,
+.gus-contact-form-card h2 {
+  color: #07152d;
+  font-size: clamp(27px, 3vw, 36px);
+  margin: 0 0 15px;
+}
+
+.gus-contact-intro {
+  color: #64748b;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.gus-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e5ed;
+}
+
+.gus-contact-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #07152d;
+  color: #e9b84c;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.gus-contact-item h3 {
+  margin: 0 0 7px;
+  color: #07152d;
+  font-size: 18px;
+}
+
+.gus-contact-item p {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gus-contact-item a {
+  color: #9b7017;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.gus-contact-item a:hover {
+  text-decoration: underline;
+}
+
+.gus-contact-placeholder {
+  color: #8a94a5;
+  font-size: 13px;
+}
+
+/* FORM */
+
+.gus-contact-form-card {
+  background: white;
+  padding: 35px;
+  border-radius: 17px;
+  border: 1px solid #e6eaf0;
+  box-shadow: 0 15px 45px rgba(7,21,45,.07);
+}
+
+.gus-contact-form-card > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.gus-form-group {
+  margin-bottom: 19px;
+}
+
+.gus-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #07152d;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.gus-form-group input,
+.gus-form-group select,
+.gus-form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: #07152d;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: .2s;
+}
+
+.gus-form-group input:focus,
+.gus-form-group select:focus,
+.gus-form-group textarea:focus {
+  border-color: #c99b36;
+  box-shadow: 0 0 0 3px rgba(233,184,76,.13);
+}
+
+.gus-form-group textarea {
+  resize: vertical;
+  min-height: 125px;
+}
+
+.gus-contact-submit {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9b84c;
+  color: #07152d;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.gus-contact-submit:hover {
+  background: #dca932;
+  transform: translateY(-2px);
+}
+
+.gus-form-status {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+  color: #166534;
+}
+
+.gus-form-note {
+  color: #8a94a5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* FAQ */
+
+.gus-contact-faq {
+  padding: 75px 8%;
+  text-align: center;
+  background: white;
+}
+
+.gus-contact-faq h2 {
+  color: #07152d;
+  font-size: clamp(28px, 4vw, 39px);
+  margin: 0 0 35px;
+}
+
+.gus-contact-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.gus-contact-faq-grid article {
+  padding: 25px;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  border-left: 4px solid #e9b84c;
+}
+
+.gus-contact-faq-grid h3 {
+  color: #07152d;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.gus-contact-faq-grid p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* CTA */
+
+.gus-contact-cta {
+  padding: 75px 20px;
+  text-align: center;
+  background: #07152d;
+  color: white;
+}
+
+.gus-contact-cta h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 8px 0 14px;
+}
+
+.gus-contact-cta p {
+  color: #c1ccdc;
+  margin-bottom: 27px;
+}
+
+.gus-contact-gold-btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 7px;
+  background: #e9b84c;
+  color: #07152d;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+/* FOOTER */
+
+.gus-contact-footer {
+  padding: 50px 8% 20px;
+  background: #041022;
+  color: white;
+}
+
+.gus-contact-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.gus-contact-footer-brand p {
+  color: #aab6c8;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 280px;
+  margin-top: 17px;
+}
+
+.gus-contact-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.gus-contact-footer-links h3 {
+  color: #e9b84c;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.gus-contact-footer-links a {
+  color: #aab6c8;
+  font-size: 14px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.gus-contact-footer-links a:hover {
+  color: #e9b84c;
+  padding-left: 4px;
+}
+
+.gus-contact-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gus-contact-footer-bottom p {
+  color: #aab6c8;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .gus-contact-menu-btn {
+    display: block;
+  }
+
+  .gus-contact-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #07152d;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .gus-contact-nav.show {
+    display: flex;
+  }
+
+  .gus-contact-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .gus-contact-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .gus-contact-hero {
+    padding: 65px 6%;
+  }
+
+  .gus-contact-section,
+  .gus-contact-faq {
+    padding: 55px 6%;
+  }
+
+  .gus-contact-form-card {
+    padding: 24px 18px;
+  }
+
+  .gus-contact-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gus-contact-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 18px;
+  }
+
+  .gus-contact-footer {
+    padding: 40px 6% 20px;
+  }
+
+  .gus-contact-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

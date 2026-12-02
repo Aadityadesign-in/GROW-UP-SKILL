@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+  <title>Learning Plans | GROW UP SKILL</title>
+  <meta name="description" content="Explore GROW UP SKILL learning plans and compare learning options.">
+  <meta name="theme-color" content="#071a36">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/plans.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container navbar">
+
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#home">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="plans.html" class="active-link">Plans</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="index.html#contact" class="btn btn-outline">Get Started</a>
+    </div>
+
+  </div>
+</header>
+
+
+<main>
+
+  <!-- PLANS HERO -->
+  <section class="plans-hero">
+    <div class="container plans-hero-content">
+      <span class="eyebrow">CHOOSE YOUR LEARNING PATH</span>
+      <h1>Invest in Skills.<br><span class="gold-text">Grow with Confidence.</span></h1>
+      <p>
+        Explore learning options designed for different stages of your
+        skill-development journey.
+      </p>
+      <a href="#all-plans" class="btn">Explore Plans ↓</a>
+      <div class="plans-tagline">LEARN <span>✦</span> PRACTICE <span>✦</span> GROW</div>
+    </div>
+  </section>
+
+
+  <!-- PLANS -->
+  
+<!-- PLANS SECTION -->
+<section class="section" id="all-plans">
+  <div class="container">
+
+    <div class="section-head">
+      <small>OUR LEARNING OPTIONS</small>
+      <h2>Find Your <span class="gold-text">Right Plan</span></h2>
+      <p>Explore our available learning packages and choose your learning path.</p>
+    </div>
+
+    <!-- PURCHASE MESSAGE -->
+    <div
+      id="purchaseMessage"
+      class="purchase-message"
+      role="status"
+      aria-live="polite">
+    </div>
+
+    <!-- STUDENT PURCHASE REQUESTS -->
+    <div
+      id="purchaseRequests"
+      class="purchase-requests">
+    </div>
+
+    <!-- PACKAGES WILL LOAD AUTOMATICALLY FROM SUPABASE -->
+    <div class="plans-grid" id="dynamicPlans">
+      <p id="plansLoading">Loading available plans...</p>
+    </div>
+
+    <p class="pricing-note">
+      <strong>Important:</strong>
+      Package details, included courses, access duration and applicable
+      terms will be confirmed before any paid enrolment is accepted.
+      Submitting a purchase request does not confirm payment or activate
+      a package.
+    </p>
+
+  </div>
+</section>
+
+
+
+  <!-- HOW IT WORKS -->
+  <section class="section plan-process">
+    <div class="container">
+      <div class="section-head">
+        <small>HOW IT WORKS</small>
+        <h2>Your Learning <span class="gold-text">Journey</span></h2>
+        <p>A simple overview of the intended learning process.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <span>01</span>
+          <h3>Explore</h3>
+          <p>Explore the learning areas and available programs.</p>
+        </div>
+        <div class="process-card">
+          <span>02</span>
+          <h3>Choose</h3>
+          <p>Compare the confirmed course details and choose what suits your goals.</p>
+        </div>
+        <div class="process-card">
+          <span>03</span>
+          <h3>Learn</h3>
+          <p>Access the lessons included in your confirmed enrolment.</p>
+        </div>
+        <div class="process-card">
+          <span>04</span>
+          <h3>Practice</h3>
+          <p>Build understanding through activities and projects when provided.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container faq-container">
+      <div class="section-head">
+        <small>NEED TO KNOW</small>
+        <h2>Plans <span class="gold-text">FAQs</span></h2>
+      </div>
+
+      <div class="plan-faq-item">
+        <button class="plan-faq-question" type="button">
+          Are these plans currently available? <span>+</span>
+        </button>
+        <div class="plan-faq-answer">
+          These are proposed packages. Availability and final details will be announced before enrolment opens.
+        </div>
+      </div>
+
+      <div class="plan-faq-item">
+        <button class="plan-faq-question" type="button">
+          How long will a plan remain active? <span>+</span>
+        </button>
+        <div class="plan-faq-answer">
+          Plan duration has not been finalized. The access period will be displayed clearly before enrolment.
+        </div>
+      </div>
+
+      <div class="plan-faq-item">
+        <button class="plan-faq-question" type="button">
+          Can I compare courses before choosing? <span>+</span>
+        </button>
+        <div class="plan-faq-answer">
+          Yes. Review the course details, included lessons, duration and terms before making a decision.
+        </div>
+      </div>
+
+      <div class="plan-faq-item">
+        <button class="plan-faq-question" type="button">
+          Where can I ask questions? <span>+</span>
+        </button>
+        <div class="plan-faq-answer">
+          Use the contact section on our Home Page to send an enquiry.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section class="section plans-cta">
+    <div class="container">
+      <span class="eyebrow">START WITH CLARITY</span>
+      <h2>Have Questions About a Plan?</h2>
+      <p>Contact GROW UP SKILL for information about planned learning programs.</p>
+      <a href="index.html#contact" class="btn">Contact Us →</a>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+        <p>Learn useful skills, practice with purpose and keep growing every day.</p>
+        <strong>LEARN · PRACTICE · GROW</strong>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="plans.html">Plans</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms-and-conditions.html">Terms & Conditions</a>
+<a href="refund-policy.html">Refund Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="faq.html">FAQ</a>
+      </div>
+
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="courses.html">AI &amp; Technology</a>
+        <a href="courses.html">Digital Marketing</a>
+        <a href="courses.html">Graphic Design</a>
+        <a href="courses.html">Programming</a>
+      </div>
+
+      <div>
+        <h3>Important Links</h3>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> GROW UP SKILL. All Rights Reserved.</p>
+      <p>DEVELOPED BY AADITYA GAURAV</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/plans.js"></script>
+<script src="js/package-purchase.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+
+</body>
+</html>

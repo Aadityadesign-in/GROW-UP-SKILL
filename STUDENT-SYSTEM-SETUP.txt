@@ -1,0 +1,47 @@
+GROW UP SKILL — SETUP & RELEASE CHECKLIST
+===========================================
+
+1. SUPABASE CONFIGURATION
+- Keep only the project URL and publishable/anon key in js/supabase-config.js.
+- Never place a service_role key in any browser file.
+- Confirm Auth redirect URLs for the deployed domain and password recovery.
+- Keep Row Level Security enabled on every user-data table.
+
+2. DATABASE
+- Compare the SQL in this project with the actual Supabase schema before running it.
+- Do not blindly rerun old setup SQL over a newer schema.
+- Confirm policies for profiles, packages, package assignments, courses, lessons,
+  progress, certificates, purchase requests, payments, referrals, commissions and payouts.
+- Test student and admin access using separate accounts.
+
+3. PAYMENT / PACKAGE ACTIVATION
+- The supplied ZIP does NOT contain assets/payment-qr2.jpg, which checkout.html references.
+- Do not accept payment until the authorized payment QR/provider is configured and verified.
+- A submitted transaction reference is not proof of payment.
+- Only a trusted server-side/admin verification process may activate a paid package.
+- Test duplicate payment references and ensure one payment cannot activate multiple orders.
+
+4. STUDENT DASHBOARD
+- The dashboard router was updated in this release.
+- Existing course, profile, referral, package, commission, transaction and payout-history
+  views are available only to the extent supported by the current schema and RLS.
+- Several requested modules still need database tables and admin workflows:
+  leaderboard, community, new-ID approval, manager assignments, jobs/freelance,
+  marketing resources and withdrawal requests.
+- Bank/KYC collection is intentionally not enabled. Do not collect OTP, UPI PIN,
+  bank passwords or identity documents in the dashboard.
+
+5. TESTING
+- Test signup, email confirmation, login, logout and password recovery.
+- Test referral signup and attribution with two separate test accounts.
+- Test package quote, payment submission, admin verification and package activation.
+- Confirm commission is created once, with correct status and percentage.
+- Test active package course access and lesson progress.
+- Test unauthorized access and RLS with a normal student account.
+- Test every page on mobile and desktop.
+
+6. LAUNCH RULE
+This project is still in DEVELOPMENT / TESTING until all missing workflows are built,
+the missing payment asset is supplied, SQL/RLS is verified on the real Supabase project,
+and end-to-end tests pass on the deployed site. Do not advertise unfinished modules
+as working or accept real payments/payout requests before these checks.

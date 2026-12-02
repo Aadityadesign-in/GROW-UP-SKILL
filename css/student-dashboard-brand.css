@@ -1,0 +1,360 @@
+/* GROW UP SKILL — Student Dashboard Branding */
+
+:root {
+  --gus-navy: #101a30;
+  --gus-navy-deep: #091326;
+  --gus-gold: #e8b957;
+  --gus-gold-light: #fff7e5;
+  --gus-border: #e8edf4;
+  --gus-muted: #718096;
+  --gus-bg: #f5f7fb;
+}
+
+body {
+  background: var(--gus-bg);
+  color: #182033;
+}
+
+.brand {
+  color: var(--gus-navy);
+  letter-spacing: .15px;
+}
+
+.brand b {
+  color: var(--gus-gold);
+}
+
+.sidebar {
+  background: #fff;
+  border-right-color: var(--gus-border);
+}
+
+.nav-link {
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  background: #fff8e9;
+  color: var(--gus-navy);
+  border-color: #f4e5c3;
+}
+
+.nav-link.active {
+  background: linear-gradient(
+    110deg,
+    var(--gus-navy-deep),
+    #1c3153
+  );
+  color: #fff;
+  border-color: rgba(232,185,87,.45);
+  box-shadow: 0 6px 16px rgba(9,19,38,.14);
+}
+
+.nav-link.active .nav-icon {
+  color: var(--gus-gold);
+}
+
+.avatar,
+.top-avatar,
+.profile-large-avatar {
+  background: linear-gradient(
+    135deg,
+    var(--gus-navy),
+    #263e65 65%,
+    var(--gus-gold)
+  );
+}
+
+.topbar {
+  border-bottom-color: var(--gus-border);
+}
+
+.breadcrumb strong {
+  color: var(--gus-navy);
+}
+
+.website-button:hover,
+.icon-button:hover,
+.side-bottom-link:hover {
+  border-color: #e6c77f;
+  color: var(--gus-navy);
+  background: var(--gus-gold-light);
+}
+
+.logout-button {
+  border-color: #f1d8d8;
+}
+
+.logout-button:hover {
+  background: #fff3f3;
+}
+
+.profile-banner {
+  border-color: #eadfca;
+  background-color: #fff;
+
+  background-image:
+    radial-gradient(
+      circle at 92% 15%,
+      rgba(232,185,87,.16),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(16,26,48,.025),
+      transparent 55%
+    );
+}
+
+.profile-large-avatar {
+  border-color: #f7edda;
+}
+
+.package-badge {
+  background: linear-gradient(
+    100deg,
+    var(--gus-navy),
+    #263e65 65%,
+    #b98732
+  );
+
+  color: #fff;
+}
+
+.section-title h2,
+.page-heading h1 {
+  color: var(--gus-navy);
+}
+
+.stat-card.blue {
+  background: linear-gradient(
+    120deg,
+    #101a30,
+    #31527d
+  );
+}
+
+.stat-card.gold {
+  background: linear-gradient(
+    120deg,
+    #8b611d,
+    #e8b957
+  );
+}
+
+.stat-card.slate {
+  background: linear-gradient(
+    120deg,
+    #293448,
+    #7e8ba0
+  );
+}
+
+.stat-card.red {
+  background: linear-gradient(
+    120deg,
+    #71323b,
+    #bd6870
+  );
+}
+
+.stat-card.purple {
+  background: linear-gradient(
+    120deg,
+    #3a315f,
+    #8170b8
+  );
+}
+
+.panel,
+.content-card {
+  border-color: var(--gus-border);
+  box-shadow: 0 5px 18px rgba(16,26,48,.035);
+}
+
+.panel h2,
+.content-card h2 {
+  color: var(--gus-navy);
+}
+
+.notice {
+  border-color: #f0dfb9;
+  background: #fff9eb;
+  color: #795719;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(232,185,87,.45);
+  outline-offset: 2px;
+}
+
+/* Tables */
+
+#pageView table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+}
+
+#pageView th {
+  padding: 13px 12px;
+  background: #f7f8fb;
+  color: #56627a;
+  text-align: left;
+  font-weight: 800;
+  border-bottom: 1px solid var(--gus-border);
+  white-space: nowrap;
+}
+
+#pageView td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f5;
+  color: #354158;
+  vertical-align: middle;
+}
+
+#pageView tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Forms */
+
+#pageView input,
+#pageView select,
+#pageView textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dfe5ee;
+  border-radius: 9px;
+  background: #fff;
+  color: #182033;
+  font: inherit;
+  font-size: 12px;
+}
+
+#pageView textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+#pageView input:focus,
+#pageView select:focus,
+#pageView textarea:focus {
+  border-color: var(--gus-gold);
+  outline: 3px solid rgba(232,185,87,.14);
+}
+
+/* Buttons */
+
+#pageView button,
+#pageView .btn,
+#pageView a.button {
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+#pageView button[type=submit],
+#pageView .btn-primary {
+  background: var(--gus-navy);
+  color: #fff;
+  border: 1px solid var(--gus-navy);
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+#pageView button[type=submit]:hover,
+#pageView .btn-primary:hover {
+  background: #21385e;
+}
+
+#pageView .btn-gold {
+  background: var(--gus-gold);
+  color: #1b2434;
+  border: 1px solid var(--gus-gold);
+  padding: 10px 16px;
+  font-weight: 800;
+}
+
+#pageView img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 760px) {
+
+  .page-content {
+    padding: 15px;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .website-button {
+    padding: 0 9px;
+  }
+
+  .website-button span {
+    display: none;
+  }
+
+  .breadcrumb {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .profile-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 17px;
+  }
+
+  .profile-main {
+    gap: 12px;
+  }
+
+  .profile-large-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .panel,
+  .content-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  #pageView {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #pageView .table-wrap,
+  #pageView .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  #pageView table {
+    min-width: 620px;
+  }
+
+}

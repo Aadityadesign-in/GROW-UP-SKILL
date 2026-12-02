@@ -1,0 +1,335 @@
+
+/* GROW UP SKILL - PLANS PAGE */
+
+.plans-hero{
+  padding:95px 0 80px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 10%,#1c4a7955,transparent 42%),
+    linear-gradient(145deg,#071a36,#0b2547);
+  border-bottom:1px solid var(--border);
+}
+
+.plans-hero-content{
+  max-width:760px;
+}
+
+.plans-hero h1{
+  font:800 clamp(39px,6vw,62px)/1.15 'Poppins',sans-serif;
+  margin:20px 0;
+}
+
+.plans-hero p{
+  max-width:590px;
+  margin:0 auto 25px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.plans-tagline{
+  margin-top:30px;
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.plans-tagline span{
+  color:var(--gold);
+  margin:0 8px;
+}
+
+
+/* PLANS GRID */
+
+.plans-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+
+.plan-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:27px 23px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(145deg,#122d50,#091d37);
+  transition:.3s;
+  min-width:0;
+}
+
+.plan-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--gold);
+  box-shadow:0 18px 45px #0006;
+}
+
+.plan-icon{
+  width:54px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:#e5ae321b;
+  border:1px solid var(--border);
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.plan-label{
+  color:var(--gold);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.plan-card h3{
+  font:700 19px 'Poppins',sans-serif;
+  margin:9px 0;
+}
+
+.plan-description{
+  min-height:58px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.plan-price{
+  margin:17px 0;
+  color:var(--gold);
+  font:800 34px 'Poppins',sans-serif;
+}
+
+.plan-price small{
+  color:var(--muted);
+  font:500 11px 'Inter',sans-serif;
+}
+
+.plan-card ul{
+  list-style:none;
+  padding:0;
+  margin:0 0 24px;
+}
+
+.plan-card li{
+  position:relative;
+  padding:9px 0 9px 22px;
+  border-bottom:1px solid #ffffff12;
+  color:#dce5f2;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.plan-card li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--gold);
+  font-weight:900;
+}
+
+.plan-button{
+  display:block;
+  margin-top:auto;
+  padding:12px 15px;
+  border:1px solid var(--gold);
+  border-radius:9px;
+  color:var(--gold);
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.plan-button:hover{
+  background:var(--gold);
+  color:#071a36;
+}
+
+.featured-plan{
+  border:2px solid var(--gold);
+  box-shadow:0 0 35px #e5ae3215;
+}
+
+.popular-badge{
+  position:absolute;
+  top:0;
+  right:18px;
+  transform:translateY(-50%);
+  padding:7px 12px;
+  border-radius:20px;
+  background:var(--gold);
+  color:#071a36;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.pricing-note{
+  max-width:900px;
+  margin:30px auto 0;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#e5ae3210;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.pricing-note strong{
+  color:var(--gold);
+}
+
+
+/* PROCESS */
+
+.plan-process{
+  background:#091d37;
+  border-block:1px solid var(--border);
+}
+
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+
+.process-card{
+  padding:22px;
+  background:#10294b;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.process-card > span{
+  color:var(--gold);
+  font:800 25px 'Poppins',sans-serif;
+}
+
+.process-card h3{
+  margin:10px 0 7px;
+  font:700 16px 'Poppins',sans-serif;
+}
+
+.process-card p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+
+/* FAQ */
+
+.faq-container{
+  max-width:850px;
+}
+
+.plan-faq-item{
+  border-bottom:1px solid #ffffff20;
+  padding:17px 0;
+}
+
+.plan-faq-question{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  background:none;
+  border:0;
+  color:#fff;
+  text-align:left;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.plan-faq-question span{
+  color:var(--gold);
+  font-size:19px;
+}
+
+.plan-faq-answer{
+  display:none;
+  padding:12px 25px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.plan-faq-item.active .plan-faq-answer{
+  display:block;
+}
+
+.plan-faq-item.active .plan-faq-question span{
+  color:var(--gold);
+}
+
+
+/* CTA */
+
+.plans-cta{
+  text-align:center;
+  background:
+    radial-gradient(circle at center,#17447555,transparent 55%),
+    #081a34;
+  border-top:1px solid var(--border);
+}
+
+.plans-cta h2{
+  margin:15px 0;
+  font:800 clamp(27px,4vw,40px) 'Poppins',sans-serif;
+}
+
+.plans-cta p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:23px;
+}
+
+
+/* ACTIVE NAV */
+
+.nav-links .active-link{
+  color:var(--gold);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+  .plans-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .process-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+  .plans-hero{
+    padding:70px 0 60px;
+  }
+
+  .plans-hero h1{
+    font-size:38px;
+  }
+
+  .plans-grid,
+  .process-grid{
+    grid-template-columns:1fr;
+  }
+
+  .plan-card{
+    padding:23px;
+  }
+
+  .plan-description{
+    min-height:0;
+  }
+}

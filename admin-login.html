@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+  <title>Admin Login | GROW UP SKILL</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;padding:20px;
+      display:grid;place-items:center;
+      background:#101a30;color:#fff;
+      font-family:Arial,sans-serif
+    }
+    .card{
+      width:100%;max-width:420px;padding:32px;
+      border:1px solid #35445e;border-radius:18px;
+      background:#19263c
+    }
+    h1{margin:0;color:#f2c66d}
+    .sub{color:#b9c4d5;line-height:1.6}
+    label{display:block;margin:18px 0 7px}
+    input{
+      width:100%;padding:13px;border-radius:9px;
+      border:1px solid #526078;background:#101a30;
+      color:white;font-size:15px
+    }
+    button{
+      width:100%;margin-top:22px;padding:14px;
+      border:0;border-radius:9px;background:#f2c66d;
+      color:#171717;font-weight:bold;font-size:16px;
+      cursor:pointer
+    }
+    button:disabled{opacity:.6;cursor:wait}
+    .message{min-height:24px;color:#f2c66d;overflow-wrap:anywhere}
+    a{color:#f2c66d}
+    .back{display:block;text-align:center;margin-top:20px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>GROW UP SKILL</h1>
+    <p class="sub">Admin Control Center — Secure Login</p>
+
+    <form id="adminLoginForm">
+      <label for="adminEmail">Admin Email</label>
+      <input id="adminEmail" type="email" autocomplete="username" required>
+
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password"
+             autocomplete="current-password" required>
+
+      <button id="adminLoginButton" type="submit">
+        Login to Admin Panel
+      </button>
+
+      <p id="adminLoginMessage" class="message" aria-live="polite"></p>
+    </form>
+
+    <a class="back" href="index.html">← Back to Website</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin-auth.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+</body>
+</html>

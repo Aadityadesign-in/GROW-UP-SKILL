@@ -1,0 +1,531 @@
+
+/* GROW UP SKILL - ABOUT PAGE */
+
+:root {
+  --gus-navy: #07152d;
+  --gus-navy-light: #102747;
+  --gus-gold: #e9b84c;
+  --gus-white: #ffffff;
+  --gus-muted: #aab6c8;
+}
+
+.gus-about-header {
+  min-height: 78px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--gus-navy);
+  border-bottom: 1px solid rgba(233,184,76,.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.gus-about-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.gus-about-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gus-about-brand b,
+.gold-text {
+  color: var(--gus-gold);
+}
+
+.gus-about-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.gus-about-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.gus-about-nav a:hover,
+.gus-about-nav a.active {
+  color: var(--gus-gold);
+}
+
+.gus-about-nav .gus-nav-cta {
+  padding: 11px 18px;
+  background: var(--gus-gold);
+  color: var(--gus-navy);
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.gus-menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.gus-about-hero {
+  padding: 95px 8%;
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+  background:
+    radial-gradient(circle at 85% 45%, rgba(233,184,76,.13), transparent 35%),
+    var(--gus-navy);
+  color: white;
+}
+
+.gus-small-label {
+  display: inline-block;
+  color: var(--gus-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.gus-about-hero h1 {
+  font-size: clamp(34px, 5vw, 57px);
+  line-height: 1.18;
+  max-width: 680px;
+  margin: 0 0 22px;
+}
+
+.gus-about-hero h1 span,
+.gus-section-heading h2 span {
+  color: var(--gus-gold);
+}
+
+.gus-about-hero-content p {
+  max-width: 580px;
+  color: #c1ccdc;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.gus-gold-btn {
+  display: inline-block;
+  background: var(--gus-gold);
+  color: var(--gus-navy);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 14px 23px;
+  border-radius: 7px;
+  transition: .3s;
+}
+
+.gus-gold-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(233,184,76,.2);
+}
+
+.gus-about-hero-card {
+  padding: 48px 25px;
+  text-align: center;
+  border: 1px solid rgba(233,184,76,.4);
+  border-radius: 22px;
+  background: rgba(255,255,255,.045);
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.gus-about-symbol {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gus-gold);
+  border-radius: 50%;
+  color: var(--gus-gold);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.gus-about-hero-card h2 {
+  font-size: 30px;
+  margin: 7px 0;
+}
+
+.gus-about-hero-card p {
+  color: var(--gus-muted);
+  margin-top: 22px;
+}
+
+.gus-about-section {
+  padding: 80px 8%;
+  background: #fff;
+  color: var(--gus-navy);
+}
+
+.gus-section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.gus-section-heading h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 12px;
+}
+
+.gus-section-heading p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.gus-about-description {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.gus-about-description p {
+  color: #526176;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.gus-mission-section,
+.gus-trainers-section {
+  background: #f4f6fa;
+}
+
+.gus-purpose-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.gus-purpose-card {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  border: 1px solid #e8eaf0;
+  border-bottom: 4px solid var(--gus-gold);
+  box-shadow: 0 10px 30px rgba(7,21,45,.05);
+}
+
+.gus-purpose-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.gus-purpose-card h3,
+.gus-team-info h3,
+.gus-approach-card h3 {
+  color: var(--gus-navy);
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.gus-purpose-card p,
+.gus-team-info p,
+.gus-approach-card p {
+  color: #64748b;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.gus-team-grid {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.gus-team-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e6eaf0;
+  box-shadow: 0 12px 35px rgba(7,21,45,.07);
+}
+
+.gus-team-photo {
+  height: 260px;
+  background: var(--gus-navy);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.gus-team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.gus-photo-placeholder {
+  display: none;
+  color: var(--gus-gold);
+  font-weight: 700;
+  place-items: center;
+  height: 100%;
+}
+
+.gus-team-info {
+  padding: 25px;
+}
+
+.gus-role {
+  font-size: 11px;
+  font-weight: 900;
+  color: #a87918;
+  letter-spacing: 2px;
+}
+
+.gus-trainer-placeholder {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px 25px;
+  text-align: center;
+  background: white;
+  border: 1px dashed #d2b66e;
+  border-radius: 15px;
+}
+
+.gus-trainer-placeholder h3 {
+  color: var(--gus-navy);
+}
+
+.gus-trainer-placeholder p {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.gus-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.gus-approach-card {
+  padding: 27px 20px;
+  border: 1px solid #e7eaf0;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.gus-approach-card span {
+  color: #bd8b22;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.gus-approach-card h3 {
+  font-size: 19px;
+}
+
+.gus-about-cta {
+  padding: 75px 20px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(233,184,76,.18), transparent 55%),
+    var(--gus-navy);
+}
+
+.gus-about-cta h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 8px 0 15px;
+}
+
+.gus-about-cta p {
+  color: #c1ccdc;
+  margin-bottom: 28px;
+}
+
+.gus-about-footer {
+  padding: 30px 7%;
+  text-align: center;
+  color: white;
+  background: #041022;
+}
+
+.gus-about-footer .gus-about-brand {
+  justify-content: center;
+}
+
+.gus-about-footer p {
+  color: #aab6c8;
+  font-size: 13px;
+}
+
+.gus-copyright {
+  margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .gus-menu-btn {
+    display: block;
+  }
+
+  .gus-about-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: var(--gus-navy);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .gus-about-nav.show {
+    display: flex;
+  }
+
+  .gus-about-hero {
+    grid-template-columns: 1fr;
+    padding: 70px 7%;
+  }
+
+  .gus-about-hero-card {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .gus-approach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .gus-about-section {
+    padding: 60px 6%;
+  }
+
+  .gus-purpose-grid,
+  .gus-team-grid,
+  .gus-approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gus-about-hero {
+    padding: 60px 6%;
+  }
+
+  .gus-about-hero h1 {
+    font-size: 36px;
+  }
+
+  .gus-purpose-card {
+    padding: 27px;
+  }
+
+  .gus-team-photo {
+    height: 230px;
+  }
+}
+
+
+/* PROFESSIONAL FOOTER */
+
+.gus-about-footer {
+  background: #041022;
+  color: #fff;
+  padding: 55px 8% 20px;
+}
+
+.gus-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.gus-footer-brand p {
+  color: #aab6c8;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 300px;
+  margin-top: 18px;
+}
+
+.gus-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.gus-footer-links h3 {
+  color: #e9b84c;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.gus-footer-links a {
+  color: #aab6c8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.gus-footer-links a:hover {
+  color: #e9b84c;
+  padding-left: 5px;
+}
+
+.gus-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gus-footer-bottom p {
+  color: #aab6c8;
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 750px) {
+  .gus-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 20px;
+  }
+}
+
+@media (max-width: 450px) {
+  .gus-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gus-about-footer {
+    padding: 40px 6% 20px;
+  }
+
+  .gus-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+
+  <title>Contact Us | GROW UP SKILL</title>
+  <meta name="description" content="Contact GROW UP SKILL for learning enquiries, course information and support.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="gus-contact-header">
+    <a href="index.html" class="gus-contact-brand">
+      <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+      <span>GROW UP <b>SKILL</b></span>
+    </a>
+
+    <button class="gus-contact-menu-btn" id="contactMenuBtn"
+      aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="gus-contact-nav" id="contactNav">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="plans.html">Plans</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="gus-contact-hero">
+      <span class="gus-contact-label">WE'RE HERE TO HELP</span>
+      <h1>Let's <span>Connect</span> With Us</h1>
+      <p>
+        Have a question about learning areas, plans or GROW UP SKILL?
+        Send us an enquiry.
+      </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="gus-contact-section">
+
+      <div class="gus-contact-info">
+
+        <span class="gus-contact-label">GET IN TOUCH</span>
+        <h2>We'd Love to <span>Hear From You</span></h2>
+
+        <p class="gus-contact-intro">
+          Contact us for general enquiries, learning information
+          or support. Choose the contact method that works for you.
+        </p>
+
+        <!-- WHATSAPP -->
+        <div class="gus-contact-item">
+          <div class="gus-contact-icon">✆</div>
+          <div>
+            <h3>WhatsApp</h3>
+            <p>Message us for enquiries and information.</p>
+            <a href="https://wa.me/919135766040"
+               target="_blank" rel="noopener noreferrer">
+              Chat on WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="gus-contact-item">
+          <div class="gus-contact-icon">✉</div>
+          <div>
+            <h3>Email</h3>
+            <p>krishgaurav2007@gmail.com</p>
+            <span class="gus-contact-placeholder">
+              krishgaurav2007@gmail.com
+            </span>
+          </div>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="gus-contact-item">
+          <div class="gus-contact-icon">◎</div>
+          <div>
+            <h3>Social Media</h3>
+            <p>Follow our official updates and announcements.</p>
+            <span class="gus-contact-placeholder">
+              Social media links coming soon
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="gus-contact-form-card">
+
+        <span class="gus-contact-label">SEND AN ENQUIRY</span>
+        <h2>Contact Form</h2>
+        <p>Fill in the details below.</p>
+
+        <form id="gusContactForm">
+
+          <div class="gus-form-group">
+            <label for="gusName">Full Name</label>
+            <input
+              type="text"
+              id="gusName"
+              name="name"
+              placeholder="Enter your name"
+              maxlength="70"
+              required
+            >
+          </div>
+
+          <div class="gus-form-group">
+            <label for="gusPhone">Phone Number</label>
+            <input
+              type="tel"
+              id="gusPhone"
+              name="phone"
+              placeholder="Enter your phone number"
+              maxlength="15"
+              required
+            >
+          </div>
+
+          <div class="gus-form-group">
+            <label for="gusState">State</label>
+            <input
+              type="text"
+              id="gusState"
+              name="state"
+              placeholder="Enter your state"
+              maxlength="100"
+              required
+            >
+          </div>
+
+          <div class="gus-form-group">
+            <label for="gusEmail">Email Address</label>
+            <input
+              type="email"
+              id="gusEmail"
+              name="email"
+              placeholder="Enter your email"
+              maxlength="120"
+              required
+            >
+          </div>
+
+          <div class="gus-form-group">
+            <label for="gusSubject">Enquiry Subject</label>
+            <select id="gusSubject" name="subject" required>
+              <option value="">Select an enquiry type</option>
+              <option value="Courses">Courses & Learning</option>
+              <option value="Plans">Plans & Pricing</option>
+              <option value="General">General Enquiry</option>
+              <option value="Support">Technical Support</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="gus-form-group">
+            <label for="gusMessage">Your Message</label>
+            <textarea
+              id="gusMessage"
+              name="message"
+              rows="5"
+              maxlength="1500"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="gus-contact-submit">
+            Submit Enquiry →
+          </button>
+
+          <p class="gus-form-status" id="gusFormStatus" role="status"
+             aria-live="polite"></p>
+
+          <p class="gus-form-note">
+  Submit करने पर WhatsApp खुलेगा। अपना Message भेजकर Enquiry पूरी करें।
+</p>
+
+        </form>
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="gus-contact-faq">
+      <span class="gus-contact-label">NEED HELP?</span>
+      <h2>Frequently Asked <span>Questions</span></h2>
+
+      <div class="gus-contact-faq-grid">
+
+        <article>
+          <h3>How can I explore learning areas?</h3>
+          <p>Visit our Courses page to explore the available learning categories.</p>
+        </article>
+
+        <article>
+          <h3>Where can I see the plans?</h3>
+          <p>Visit the Plans page to review the proposed packages and details.</p>
+        </article>
+
+        <article>
+          <h3>How can I contact the team?</h3>
+          <p>Use the contact form or the WhatsApp link after it has been updated.</p>
+        </article>
+
+        <article>
+          <h3>Does the contact form send messages?</h3>
+         <p>Submitting the form opens WhatsApp with your enquiry details. You must press Send in WhatsApp to complete the enquiry.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="gus-contact-cta">
+      <span class="gus-contact-label">KEEP LEARNING</span>
+      <h2>Your Growth Journey Starts Here.</h2>
+      <p>Explore digital skills and find an area you want to learn.</p>
+      <a href="courses.html" class="gus-contact-gold-btn">
+        Explore Courses →
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="gus-contact-footer">
+
+    <div class="gus-contact-footer-grid">
+
+      <div class="gus-contact-footer-brand">
+        <a href="index.html" class="gus-contact-brand">
+          <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+          <span>GROW UP <b>SKILL</b></span>
+        </a>
+        <p>
+          Learn useful skills, improve your knowledge
+          and build your future.
+        </p>
+      </div>
+
+      <div class="gus-contact-footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="courses.html">Courses</a>
+        <a href="plans.html">Plans</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+<a href="terms-and-conditions.html">Terms & Conditions</a>
+<a href="refund-policy.html">Refund Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="faq.html">FAQ</a>
+      </div>
+
+      <div class="gus-contact-footer-links">
+        <h3>Explore</h3>
+        <a href="courses.html">Digital Skills</a>
+        <a href="courses.html">AI Learning</a>
+        <a href="courses.html">Web Development</a>
+        <a href="plans.html">View Plans</a>
+      </div>
+
+      <div class="gus-contact-footer-links">
+        <h3>Support</h3>
+        <a href="contact.html">Contact Us</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="index.html#contact">Enquiry</a>
+      </div>
+
+    </div>
+
+    <div class="gus-contact-footer-bottom">
+      <p>© <span id="gusContactYear"></span> GROW UP SKILL. All rights reserved.</p>
+      <p>Learn Skills. Build Future.</p>
+    </div>
+
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+
+</body>
+</html>

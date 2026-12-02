@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+  <title>Secure Checkout | Grow Up Skill</title>
+
+  <style>
+    :root {
+      --bg: #101522;
+      --card: #192235;
+      --gold: #f2c66d;
+      --gold2: #c9973c;
+      --text: #ffffff;
+      --muted: #aab4c5;
+      --border: #344056;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 45px;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, #26334d 0, transparent 42%),
+        var(--bg);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 18px 0 24px;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(25, 34, 53, .96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 17px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.16);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.4px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .package-name {
+      font-size: 23px;
+      margin: 12px 0 5px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-size: 34px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      background: #111a2a;
+      border: 1px solid var(--gold2);
+      border-radius: 12px;
+    }
+
+    .payment-icon {
+      font-size: 27px;
+    }
+
+    .payment-method strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .qr-box {
+  margin: 25px auto;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  padding: 15px;
+  background: #fff;
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.qr-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+    .qr-placeholder {
+      color: #555;
+      text-align: center;
+      font-size: 13px;
+      padding: 15px;
+    }
+
+    .field-label {
+      display: block;
+      margin: 17px 0 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      background: #101827;
+      border: 1px solid #46536a;
+      color: white;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #171717;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 15px;
+    }
+
+    .status {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      display: block;
+      background: #153528;
+      color: #9ff0c2;
+    }
+
+    .error {
+      display: block;
+      background: #3b2027;
+      color: #ffb5bd;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin: 22px 0;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .secure-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">GROW UP SKILL</div>
+      <p>Learn Skills. Build Future.</p>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow">ORDER SUMMARY</div>
+      <h2>Your Selected Package</h2>
+
+      <div class="package-name" id="packageName">Loading...</div>
+      <div class="price" id="packagePrice">—</div>
+
+      <hr class="divider">
+
+      <p class="muted">
+        Package price is fetched directly from Grow Up Skill's database.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">PAYMENT METHOD</div>
+      <h2>Manual UPI Payment</h2>
+
+      <div class="payment-method">
+        <div class="payment-icon">📱</div>
+        <div>
+          <strong>UPI / QR Payment</strong>
+          <span class="muted">Scan using your UPI app</span>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <img
+  src="assets/payment-qr2.jpg"
+  alt="Authorized Grow Up Skill payment QR"
+  onerror="this.style.display='none'; document.getElementById('qrPlaceholder').style.display='block';"
+>
+        <div class="qr-placeholder" id="qrPlaceholder" style="display:none">
+          Your payment QR will appear here.<br>
+          Add assets/payment-qr.png
+        </div>
+      </div>
+
+      <p class="notice">
+        Before paying, verify the recipient name and amount in your UPI app.
+        Use only the authorized payment QR provided by Grow Up Skill.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">PAYMENT CONFIRMATION</div>
+      <h2>Submit Transaction Details</h2>
+
+      <p class="muted">
+        After completing payment, enter your transaction reference / UTR.
+        Your request will be checked by the admin.
+      </p>
+
+      <label class="field-label" for="transactionReference">
+        Transaction Reference / UTR
+      </label>
+
+      <input
+        id="transactionReference"
+        type="text"
+        maxlength="100"
+        placeholder="Enter your transaction reference"
+        autocomplete="off"
+      >
+
+      <button id="submitBtn" disabled>
+        Submit Payment Details
+      </button>
+
+      <div class="status" id="statusBox"></div>
+
+      <p class="notice">
+        Submitting details does not automatically activate your package.
+        Access is provided only after payment verification and admin approval.
+      </p>
+    </section>
+
+    <a class="back" href="plans.html">← Back to Packages</a>
+
+    <div class="secure-note">
+      Grow Up Skill · Secure Purchase Request
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+
+  <script>
+    
+(() => {
+  "use strict";
+
+  const db = window.gusSupabase;
+
+  const params = new URLSearchParams(window.location.search);
+  const packageId = params.get("package");
+
+  const nameEl = document.getElementById("packageName");
+  const priceEl = document.getElementById("packagePrice");
+  const submitBtn = document.getElementById("submitBtn");
+  const referenceEl = document.getElementById("transactionReference");
+  const statusBox = document.getElementById("statusBox");
+
+  let selectedPackage = null;
+  let currentUser = null;
+
+  function showStatus(message, type = "error") {
+    statusBox.textContent = message;
+    statusBox.className = "status " + type;
+  }
+
+  function formatPrice(price) {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    }).format(Number(price));
+  }
+
+  function redirectToLogin() {
+    if (packageId) {
+      sessionStorage.setItem("gus_pending_package", packageId);
+    }
+
+    window.location.replace(
+      "login.html" +
+      (packageId ? "?package=" + encodeURIComponent(packageId) : "")
+    );
+  }
+
+  async function loadCheckout() {
+    submitBtn.disabled = true;
+
+    try {
+      if (!db) {
+        throw new Error("Supabase connection नहीं मिला।");
+      }
+
+      if (!packageId) {
+        throw new Error("Package select नहीं हुआ। Plans page पर वापस जाएँ।");
+      }
+
+      // Verify login session
+      const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      currentUser = sessionData.session?.user || null;
+
+      if (!currentUser) {
+        redirectToLogin();
+        return;
+      }
+
+      // Load package from database
+      const { data: pkg, error: packageError } = await db
+        .from("gus_packages")
+        .select("id, name, display_name, price, is_active")
+        .eq("id", packageId)
+        .eq("is_active", true)
+        .single();
+
+      if (packageError) throw packageError;
+
+      if (!pkg) {
+        throw new Error("Selected package उपलब्ध नहीं है।");
+      }
+
+      selectedPackage = pkg;
+
+      nameEl.textContent =
+        pkg.display_name || pkg.name || "Learning Package";
+
+      priceEl.textContent = formatPrice(pkg.price);
+
+      submitBtn.disabled = false;
+
+    } catch (error) {
+      console.error("Checkout error:", error);
+
+      nameEl.textContent = "Checkout unavailable";
+
+      showStatus(
+        error.message || "Checkout load नहीं हो पाया।",
+        "error"
+      );
+    }
+  }
+
+  submitBtn.addEventListener("click", async () => {
+    const reference = referenceEl.value.trim();
+
+    if (!reference || reference.length < 6 || reference.length > 100) {
+      showStatus("Valid transaction reference दर्ज करें।");
+      return;
+    }
+
+    if (!selectedPackage || !currentUser) {
+      showStatus("Login या package information उपलब्ध नहीं है।");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    try {
+      // Recheck session before submitting
+      const { data: sessionData, error: sessionError } =
+        await db.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!sessionData.session?.user) {
+        redirectToLogin();
+        return;
+      }
+
+      const { data: requestId, error } = await db.rpc(
+        "submit_gus_manual_payment",
+        {
+          p_package_id: selectedPackage.id,
+          p_transaction_reference: reference
+        }
+      );
+
+      if (error) throw error;
+
+      referenceEl.disabled = true;
+
+      showStatus(
+        "आपकी payment details submit हो गई हैं। Request ID: " +
+        requestId +
+        ". Admin verification के बाद ही package activate होगा।",
+        "success"
+      );
+
+      submitBtn.textContent = "Submitted";
+
+    } catch (error) {
+      console.error("Payment submission error:", error);
+
+      showStatus(
+        error.message || "Payment details submit नहीं हो पाईं।",
+        "error"
+      );
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Payment Details";
+    }
+  });
+
+  loadCheckout();
+})();
+
+  </script>
+
+<script src="./js/pwa-register.js"></script>
+
+</body>
+</html>

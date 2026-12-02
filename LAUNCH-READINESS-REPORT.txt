@@ -1,0 +1,43 @@
+GROW UP SKILL — PROJECT AUDIT & LAUNCH READINESS
+Audit date: 1 December 2026
+Source archive: GROW-UP-SKILL (2)(7).zip
+
+STATUS: NOT YET PRODUCTION READY
+
+CHANGES MADE IN THIS UPDATE
+1. Reworked the student dashboard page router so the existing real views are used consistently.
+2. Trainings now opens the existing course/training listing rather than a "coming soon" placeholder.
+3. Certificate now opens the existing certificate records view.
+4. Existing modules with implemented views are routed to those views; remaining modules use the honest, database-aware read-only module view.
+5. Added a retry action to dashboard page load errors and kept password/reset handlers attached after rendering.
+6. JavaScript syntax checks passed for all files under js/ after the update.
+
+IMPORTANT LIMITATIONS FOUND
+1. assets/payment-qr2.jpg is referenced by checkout.html but is not included in this ZIP. Do not accept manual payments until the verified official QR is added and recipient name/amount are checked.
+2. assets/co-founder.jpg is referenced by about.html but is not included. Add a real approved image or remove that card.
+3. The following dashboard features do not have supporting tables/workflows in the supplied project and are not implemented as transactional features: leaderboard, community, create-new-ID approval, manager assignments, bank/KYC, freelance/job listings, withdrawal requests, marketing assets.
+4. Royalty Income and Industry Earning currently read affiliate_commissions; the schema does not contain separate royalty or industry ledgers. These totals must not be represented as independently withdrawable income.
+5. Payout history is read-only. There is no secure student withdrawal-request workflow with atomic balance reservation, admin approval and payout reconciliation.
+6. A real leaderboard needs a privacy-safe server-side ranking function; students must not be allowed to read all affiliates' commission records.
+7. Certificate issuance/verification and downloadable certificate generation are not established as an end-to-end workflow.
+8. The supplied setup note explicitly says payment gateway/webhook and several affiliate/payout functions are not complete. The live Supabase database and policies cannot be verified from a ZIP file.
+9. The package checkout and approval flow needs a full end-to-end test on the actual Supabase project, including referral attribution, payment verification, duplicate references, self-referrals, commission creation and package activation.
+10. Email confirmation, password recovery redirect URLs, Supabase Auth settings, RLS policies and admin permissions must be verified in the deployed environment.
+
+SAFETY / SECURITY
+- Never put the Supabase service_role key in browser JavaScript.
+- Keep RLS enabled. Do not "fix" permission errors by disabling RLS.
+- Never collect UPI PIN, OTP, passwords, Aadhaar/PAN images or bank credentials in ordinary forms/chat.
+- Never activate a paid package or mark a payment verified from a client-side form alone.
+- Commission and payout balances must be calculated/updated server-side, with authorization checks and an auditable admin workflow.
+- Use an adult-supervised, compliant payment provider and payout process before handling real money.
+
+RECOMMENDED RELEASE GATES
+A. Add and verify the authorized payment QR or replace manual QR payment with a compliant gateway.
+B. Apply/reconcile the current SQL schema and RLS policies in Supabase; confirm every referenced table/column exists.
+C. Implement the missing admin-managed content tables and secure RPCs before advertising those modules as working.
+D. Run tests with separate student and admin accounts: signup, email confirmation, login/logout, referral signup, package quote, payment submission, admin verification, activation, commission creation, course access, progress, certificates and password recovery.
+E. Test mobile layouts, all internal links, empty states, permissions and failure/retry behavior.
+F. Deploy to a staging URL first. Only launch after all release gates pass.
+
+This report distinguishes source-code inspection from live backend verification. Passing local syntax checks does not mean the site has passed production tests.

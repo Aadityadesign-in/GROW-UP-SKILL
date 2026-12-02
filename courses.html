@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+
+  <title>Courses & Learning Areas | GROW UP SKILL</title>
+  <meta name="description" content="Explore learning areas at GROW UP SKILL including AI tools, web development, digital marketing, graphic design and more.">
+  <meta name="theme-color" content="#071a36">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/courses.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container navbar">
+
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#home">Home</a>
+      <a href="courses.html" class="active-link">Courses</a>
+      <a href="plans.html">Plans</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-outline">Get Started</a>
+    </div>
+
+  </div>
+</header>
+
+
+<main>
+
+<!-- PAGE HERO -->
+<section class="courses-hero">
+  <div class="container courses-hero-content">
+
+    <span class="eyebrow">EXPLORE YOUR POTENTIAL</span>
+
+    <h1>
+      Discover Skills.<br>
+      <span class="gold-text">Create Your Future.</span>
+    </h1>
+
+    <p>
+      Explore different learning areas, discover new interests
+      and choose the skills you want to develop.
+    </p>
+
+    <div class="courses-hero-actions">
+      <a href="#all-courses" class="btn">Explore Learning Areas ↓</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+
+    <div class="course-hero-note">
+      <span>✦</span> LEARN
+      <span>✦</span> PRACTICE
+      <span>✦</span> GROW
+    </div>
+
+  </div>
+</section>
+
+
+<!-- COURSE FILTERS -->
+<section class="section courses-main" id="all-courses">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">FIND YOUR INTEREST</span>
+      <h2>Explore Our <span class="gold-text">Learning Areas</span></h2>
+      <p>Choose a category to explore the related learning areas.</p>
+    </div>
+
+    <div class="course-filters" id="courseFilters">
+      <button class="filter-btn active" data-filter="all">All Areas</button>
+      <button class="filter-btn" data-filter="technology">Technology</button>
+      <button class="filter-btn" data-filter="marketing">Marketing</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+      <button class="filter-btn" data-filter="personal">Personal Skills</button>
+    </div>
+
+
+    <div class="all-course-grid" id="courseGrid">
+
+      <article class="learning-card" data-category="technology">
+        <div class="learning-card-top">
+          <div class="learning-icon">🤖</div>
+          <span class="learning-category">TECHNOLOGY</span>
+        </div>
+        <h3>Artificial Intelligence</h3>
+        <p>Explore AI concepts, useful AI tools, prompt writing and responsible AI usage.</p>
+        <div class="learning-tags">
+          <span>AI Basics</span>
+          <span>AI Tools</span>
+          <span>Prompting</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="technology">
+        <div class="learning-card-top">
+          <div class="learning-icon">💻</div>
+          <span class="learning-category">TECHNOLOGY</span>
+        </div>
+        <h3>Web Development</h3>
+        <p>Discover how websites are created using HTML, CSS, JavaScript and web technologies.</p>
+        <div class="learning-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="marketing">
+        <div class="learning-card-top">
+          <div class="learning-icon">📈</div>
+          <span class="learning-category">MARKETING</span>
+        </div>
+        <h3>Digital Marketing</h3>
+        <p>Understand digital marketing fundamentals, online audiences and marketing channels.</p>
+        <div class="learning-tags">
+          <span>Marketing Basics</span>
+          <span>Online Platforms</span>
+          <span>Strategy</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="design">
+        <div class="learning-card-top">
+          <div class="learning-icon">🎨</div>
+          <span class="learning-category">DESIGN</span>
+        </div>
+        <h3>Graphic Designing</h3>
+        <p>Explore design principles, visual communication, typography and creative layouts.</p>
+        <div class="learning-tags">
+          <span>Design Basics</span>
+          <span>Typography</span>
+          <span>Visuals</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="technology">
+        <div class="learning-card-top">
+          <div class="learning-icon">🐍</div>
+          <span class="learning-category">TECHNOLOGY</span>
+        </div>
+        <h3>Python Programming</h3>
+        <p>Learn programming fundamentals, Python syntax, problem solving and basic projects.</p>
+        <div class="learning-tags">
+          <span>Python Basics</span>
+          <span>Logic</span>
+          <span>Projects</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="technology">
+        <div class="learning-card-top">
+          <div class="learning-icon">📊</div>
+          <span class="learning-category">TECHNOLOGY</span>
+        </div>
+        <h3>Data Science</h3>
+        <p>Discover data concepts, analysis fundamentals, visualization and basic data tools.</p>
+        <div class="learning-tags">
+          <span>Data Basics</span>
+          <span>Analysis</span>
+          <span>Visualization</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="marketing">
+        <div class="learning-card-top">
+          <div class="learning-icon">📱</div>
+          <span class="learning-category">MARKETING</span>
+        </div>
+        <h3>Social Media Marketing</h3>
+        <p>Understand social platforms, content planning, audience engagement and analytics.</p>
+        <div class="learning-tags">
+          <span>Social Media</span>
+          <span>Content</span>
+          <span>Analytics</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="marketing">
+        <div class="learning-card-top">
+          <div class="learning-icon">🔎</div>
+          <span class="learning-category">MARKETING</span>
+        </div>
+        <h3>SEO Fundamentals</h3>
+        <p>Explore search engine basics, keyword research, on-page SEO and website visibility.</p>
+        <div class="learning-tags">
+          <span>SEO Basics</span>
+          <span>Keywords</span>
+          <span>On-page SEO</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="business">
+        <div class="learning-card-top">
+          <div class="learning-icon">🛒</div>
+          <span class="learning-category">BUSINESS</span>
+        </div>
+        <h3>Affiliate Marketing</h3>
+        <p>Understand affiliate marketing, product research, disclosures and ethical promotion.</p>
+        <div class="learning-tags">
+          <span>Affiliate Basics</span>
+          <span>Content</span>
+          <span>Promotion</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="personal">
+        <div class="learning-card-top">
+          <div class="learning-icon">🗣️</div>
+          <span class="learning-category">PERSONAL SKILLS</span>
+        </div>
+        <h3>Communication Skills</h3>
+        <p>Develop clear communication, writing, presentation and listening skills.</p>
+        <div class="learning-tags">
+          <span>Speaking</span>
+          <span>Writing</span>
+          <span>Presentation</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="personal">
+        <div class="learning-card-top">
+          <div class="learning-icon">⏰</div>
+          <span class="learning-category">PERSONAL SKILLS</span>
+        </div>
+        <h3>Productivity Skills</h3>
+        <p>Explore time management, planning, organization and effective work habits.</p>
+        <div class="learning-tags">
+          <span>Time Management</span>
+          <span>Planning</span>
+          <span>Focus</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+
+      <article class="learning-card" data-category="business">
+        <div class="learning-card-top">
+          <div class="learning-icon">💼</div>
+          <span class="learning-category">BUSINESS</span>
+        </div>
+        <h3>Freelancing Fundamentals</h3>
+        <p>Understand portfolios, client communication, project basics and professional workflows.</p>
+        <div class="learning-tags">
+          <span>Portfolio</span>
+          <span>Client Skills</span>
+          <span>Projects</span>
+        </div>
+        <a href="index.html#contact" class="learning-link">Enquire About Learning <span>→</span></a>
+      </article>
+
+    </div>
+
+    <p class="course-disclaimer">
+      Note: These are learning areas planned for the platform. Course availability,
+      lessons, trainers, duration and pricing will be confirmed on their individual
+      program pages before enrolment.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="section courses-cta">
+  <div class="container cta-inner">
+    <span class="eyebrow">YOUR NEXT STEP STARTS HERE</span>
+    <h2>Ready to <span class="gold-text">Learn and Grow?</span></h2>
+    <p>Contact us to know more about the learning programs being developed.</p>
+    <a href="index.html#contact" class="btn">Contact GROW UP SKILL →</a>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
+        <p>Learn useful skills, practice with purpose and keep growing every day.</p>
+        <strong>LEARN · PRACTICE · GROW</strong>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="plans.html">Plans</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+<a href="terms-and-conditions.html">Terms & Conditions</a>
+<a href="refund-policy.html">Refund Policy</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="faq.html">FAQ</a>
+      </div>
+
+      <div>
+        <h3>Learning Areas</h3>
+        <a href="courses.html#all-courses">AI & Technology</a>
+        <a href="courses.html#all-courses">Digital Marketing</a>
+        <a href="courses.html#all-courses">Graphic Design</a>
+        <a href="courses.html#all-courses">Programming</a>
+        <a href="courses.html#all-courses">Personal Skills</a>
+      </div>
+
+      <div>
+        <h3>Important</h3>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms & Conditions</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="index.html#faq">FAQs</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> GROW UP SKILL. All Rights Reserved.</p>
+      <p>DEVELOPED BY AADITYA GAURAV</p>
+    </div>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/courses.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+</body>
+</html>

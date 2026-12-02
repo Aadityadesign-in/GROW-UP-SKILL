@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a30">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+
+  <title>Dashboard | GROW UP SKILL</title>
+
+  <link rel="icon" href="favicon.jpg">
+  <link rel="stylesheet" href="css/student-dashboard-new.css">
+  <link rel="stylesheet" href="css/student-dashboard-brand.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="student-dashboard.html">
+        <img src="assets/logo.jpg" alt="Grow Up Skill">
+        <span>GROW UP <b>SKILL</b></span>
+      </a>
+
+      <div class="sidebar-user">
+        <div class="avatar" id="sideAvatar">S</div>
+
+        <div class="sidebar-user-info">
+          <strong id="sideName">Loading...</strong>
+          <small>Student Account</small>
+        </div>
+      </div>
+
+      <nav id="dashboardNav" class="dashboard-nav"></nav>
+
+      <div class="sidebar-bottom">
+        <a class="side-bottom-link" href="index.html">
+          ← Return to Main Website
+        </a>
+
+        <button class="logout-button" id="gusLogoutBtn">
+          ↪ Logout
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="main-area">
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu">
+            ☰
+          </button>
+
+          <div class="breadcrumb">
+            <a href="index.html">Dashboard</a>
+            <span>›</span>
+            <strong id="breadcrumbTitle">
+              Affiliate Dashboard
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="topbar-actions">
+
+          <a class="website-button" href="index.html">
+            ◎ <span>Main Website</span>
+          </a>
+
+          <button
+            class="icon-button"
+            type="button"
+            title="Notifications">
+            ♧
+          </button>
+
+          <div class="top-avatar" id="topAvatar">S</div>
+
+        </div>
+
+      </header>
+
+      <section class="page-content">
+
+        <div id="pageView">
+          <div class="loading-card">
+            Loading your dashboard...
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        © 2026 GROW UP SKILL. All rights reserved.
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/gus-dashboard.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#161610">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+  <title>Create Account | GROW UP SKILL</title>
+  <link rel="icon" href="favicon.jpg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#111827;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;padding:20px}
+    .auth-card{width:100%;max-width:440px;background:#1b2435;border:1px solid #39445a;border-radius:18px;padding:30px}
+    h1{color:#f2c66d;margin:0 0 8px}
+    p{color:#c3c9d4;line-height:1.6}
+    label{display:block;margin:17px 0 7px;color:#e8eaf0}
+    input{width:100%;padding:13px;border-radius:9px;border:1px solid #526078;background:#111827;color:white;font-size:15px}
+    button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:9px;background:#f2c66d;color:#171717;font-weight:bold;font-size:16px;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    a{color:#f2c66d}
+    .message{min-height:24px;font-size:14px;overflow-wrap:anywhere}
+    .back{display:block;margin-top:20px;text-align:center}
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <h1>GROW UP SKILL</h1>
+    <p>Create your student account and start learning.</p>
+
+    <form id="gusSignupForm">
+      <label for="gusFullName">Full Name</label>
+      <input id="gusFullName" type="text" autocomplete="name" required maxlength="80">
+
+      <label for="gusSignupEmail">Email Address</label>
+      <input id="gusSignupEmail" type="email" autocomplete="email" required>
+
+      <label for="gusSignupPassword">Password</label>
+      <input id="gusSignupPassword" type="password" autocomplete="new-password" minlength="8" required>
+
+      <label for="gusConfirmPassword">Confirm Password</label>
+      <input id="gusConfirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+
+      <button id="gusSignupButton" type="submit">Create Account</button>
+      <p id="gusSignupMessage" class="message" aria-live="polite"></p>
+    </form>
+
+    <p>Already registered? <a href="login.html">Login here</a></p>
+    <a class="back" href="index.html">← Back to Home</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+
+<script src="./js/pwa-register.js"></script>
+
+</body>
+</html>
