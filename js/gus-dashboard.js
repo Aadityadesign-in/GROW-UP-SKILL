@@ -2566,9 +2566,18 @@
     };
 
     try {
-      const view = dedicatedViews[page];
-      const html = view ? await view() : await moduleView(page, title);
-      host.innerHTML = html ?? `<div class="content-card">No content available.</div>`;
+      
+const view = dedicatedViews[page];
+const html = view
+  ? await view()
+  : await moduleView(page, title);
+
+// Dashboard views that render directly into #pageView
+// should not be overwritten with an empty message.
+if (html !== undefined && html !== null) {
+  host.innerHTML = html;
+}
+
 
       // Attach password update behavior only after the security form is rendered.
       const passwordForm = $("gusPasswordForm");
