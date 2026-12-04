@@ -1,557 +1,862 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Google वेरिफिकेशन कोड यहाँ पेस्ट करें -->
-    <meta name="google-site-verification" content="LErWa3wpmLRbx4lWKcJThTmeHNT2BccmgE7W69BZJeE" />
-  <link rel="icon" type="image/png" href="favicon.jpg">
+  <meta name="google-site-verification" content="LErWa3wpmLRbx4lWKcJThTmeHNT2BccmgE7W69BZJeE">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#161610">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Grow Up Skill">
-<link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-
 
   <title>GROW UP SKILL | Learn, Practice, Grow</title>
   <meta name="description" content="GROW UP SKILL - Learn practical digital skills, practice and grow your knowledge with structured learning programs.">
+
+  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#071a36">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Grow Up Skill">
+
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Homepage responsive improvements -->
+  <style>
+    html {
+      width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #071a36ed;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 140px;
+      max-height: 55px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-menu-btn,
+    .mobile-nav-actions {
+      display: none;
+    }
+
+    .reviews-section {
+      width: 100%;
+    }
+
+    .reviews-empty-card {
+      max-width: 650px;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 35px auto 0;
+      padding: 35px 25px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .reviews-empty-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .reviews-empty-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .reviews-empty-card p {
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .review-note {
+      display: block;
+      margin-top: 18px;
+      font-size: 12px;
+      opacity: .7;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        min-height: 65px;
+        flex-wrap: wrap;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      .brand img {
+        width: 115px;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        font-size: 25px;
+        color: var(--gold, #f2c66d);
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links > a {
+        padding: 13px 8px;
+        border-bottom: 1px solid rgba(255,255,255,.07);
+      }
+
+      .nav-actions {
+        display: none;
+      }
+
+      .mobile-nav-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 8px 5px;
+      }
+
+      .mobile-nav-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+      .hero-grid,
+      .intro-grid,
+      .course-grid,
+      .process-grid,
+      .plan-grid,
+      .why-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-content,
+      .hero-visual,
+      .why-content,
+      .why-visual {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .hero-banner img {
+        width: 100%;
+        height: auto;
+      }
+
+      .section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(25px, 6vw, 34px);
+        line-height: 1.3;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 8vw, 48px);
+        line-height: 1.2;
+      }
+
+      .hero-buttons {
+        flex-wrap: wrap;
+      }
+
+      .hero-buttons .btn {
+        max-width: 100%;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .hero-points {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .reviews-empty-card {
+        padding: 25px 16px;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
 
 <!-- HEADER -->
 <header class="header">
   <div class="container navbar">
 
-    <!-- LOGO -->
     <a href="index.html" class="brand">
       <img src="assets/logo.jpg" alt="GROW UP SKILL Logo">
     </a>
 
-    <!-- DESKTOP NAVIGATION -->
     <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="courses.html">Courses</a>
       <a href="plans.html">Plans</a>
       <a href="about.html">About Us</a>
       <a href="contact.html">Contact</a>
+
+      <div class="mobile-nav-actions">
+        <a href="contact.html" class="btn btn-outline">Get Started</a>
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="signup.html" class="btn btn-primary">Register</a>
+      </div>
     </nav>
 
-    <!-- DESKTOP ACTIONS -->
     <div class="nav-actions">
       <a href="contact.html" class="btn btn-outline">Get Started</a>
       <a href="login.html" class="btn btn-outline">Login</a>
       <a href="signup.html" class="btn btn-primary">Register</a>
     </div>
 
-    <!-- MOBILE MENU BUTTON -->
     <button
       class="mobile-menu-btn"
       id="menuBtn"
+      type="button"
       aria-label="Open navigation"
       aria-expanded="false"
       aria-controls="navLinks"
-      type="button"
-    >
-      ☰
-    </button>
-
-    <!-- MOBILE ACTIONS -->
-    <div 
-    id="menubtn"
-    class="mobile-menu-btn">
-      <a href="contact.html" class="btn btn-outline">Get Started</a>
-      <a href="login.html" class="btn btn-outline">Login</a>
-      <a href="signup.html" class="btn btn-primary">Register</a>
-    </div>
+    >☰</button>
 
   </div>
 </header>
 
-
-
 <main>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container hero-grid">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
 
-    <div class="hero-content reveal">
+      <div class="hero-content reveal">
+        <span class="eyebrow">
+          <span class="live-dot"></span>
+          <span id="homeEyebrowText">LEARN SOMETHING NEW EVERY DAY</span>
+        </span>
 
-      <span class="eyebrow">
-  <span class="live-dot"></span>
-  <span id="homeEyebrowText">LEARN SOMETHING NEW EVERY DAY</span>
-</span>
-      <h1>
-  <span id="homeHeading1">Learn Skills.</span><br>
-  Build Your <span class="gold-text" id="homeHeading2">Future.</span>
-</h1>
+        <h1>
+          <span id="homeHeading1">Learn Skills.</span><br>
+          Build Your <span class="gold-text" id="homeHeading2">Future.</span>
+        </h1>
 
-      <p id="homeParagraph">
-  Explore practical digital skills, improve your knowledge,
-  practice what you learn and take the next step towards
-  your personal and professional growth.
-</p>
+        <p id="homeParagraph">
+          Explore practical digital skills, improve your knowledge,
+          practice what you learn and take the next step towards
+          your personal and professional growth.
+        </p>
 
-      <div class="hero-buttons">
-  <a href="#courses" class="btn" id="homeButton1">
-    Explore Courses <span>→</span>
-  </a>
-  <a href="#about" class="btn btn-outline" id="homeButton2">
-    Discover More
-  </a>
-</div>
+        <div class="hero-buttons">
+          <a href="#courses" class="btn" id="homeButton1">
+            Explore Courses <span>→</span>
+          </a>
+          <a href="#about" class="btn btn-outline" id="homeButton2">
+            Discover More
+          </a>
+        </div>
 
-      <div class="hero-points">
-        <span>✓ Practical Learning</span>
-        <span>✓ Skill Development</span>
-        <span>✓ Learn at Your Pace</span>
-      </div>
-
-    </div>
-
-    
-<div class="hero-visual reveal">
-
-  <div class="hero-glow"></div>
-
-  <div class="hero-banner">
-    <img
-  src="assets/image.jpg"
-  alt="GROW UP SKILL learning platform"
-  class="hero-banner-img"
-  id="homeBanner"
->
-  </div>
-
-</div>
-
-
-  </div>
-</section>
-
-
-
-<section class="brand-strip">
-  <div class="marquee">
-    <div class="marquee-track">
-
-      <div class="marquee-content">
-        <span>LEARN</span><i>✦</i>
-        <span>PRACTICE</span><i>✦</i>
-        <span>IMPROVE</span><i>✦</i>
-        <span>CREATE</span><i>✦</i>
-        <span>INNOVATE</span><i>✦</i>
-        <span>GROW</span><i>✦</i>
-        <span>ACHIEVE</span><i>✦</i>
-        <span>SUCCEED</span><i>✦</i>
-      </div>
-
-      <div class="marquee-content" aria-hidden="true">
-        <span>LEARN</span><i>✦</i>
-        <span>PRACTICE</span><i>✦</i>
-        <span>IMPROVE</span><i>✦</i>
-        <span>CREATE</span><i>✦</i>
-        <span>INNOVATE</span><i>✦</i>
-        <span>GROW</span><i>✦</i>
-        <span>ACHIEVE</span><i>✦</i>
-        <span>SUCCEED</span><i>✦</i>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-<!-- INTRO -->
-<section class="section" id="about">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <span class="eyebrow">WELCOME TO GROW UP SKILL</span>
-      <h2>Skills That Help You <span class="gold-text">Move Forward</span></h2>
-      <p>
-        Learning is not just about watching lessons.
-        It is about understanding, practicing and improving every day.
-      </p>
-    </div>
-
-    <div class="intro-grid">
-
-      <div class="intro-card reveal">
-        <div class="icon-box">📚</div>
-        <h3>Learn</h3>
-        <p>Explore structured learning resources and understand useful concepts step by step.</p>
-      </div>
-
-      <div class="intro-card reveal">
-        <div class="icon-box">💻</div>
-        <h3>Practice</h3>
-        <p>Apply your knowledge through practical activities and personal projects.</p>
-      </div>
-
-      <div class="intro-card reveal">
-        <div class="icon-box">🚀</div>
-        <h3>Grow</h3>
-        <p>Improve your skills, confidence and readiness for new opportunities.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- COURSES -->
-<section class="section section-alt" id="courses">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
-      <h2>Explore Our <span class="gold-text">Learning Areas</span></h2>
-      <p>Discover learning areas and choose what you want to explore.</p>
-    </div>
-
-    <div class="course-grid">
-
-      <article class="course-card reveal">
-        <div class="course-icon">🌐</div>
-        <span class="course-label">DIGITAL SKILLS</span>
-        <h3>Web Development</h3>
-        <p>Explore HTML, CSS, JavaScript and the fundamentals of building websites.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-      <article class="course-card reveal">
-        <div class="course-icon">📈</div>
-        <span class="course-label">ONLINE BUSINESS</span>
-        <h3>Digital Marketing</h3>
-        <p>Learn about content, online platforms, audience engagement and marketing basics.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-      <article class="course-card reveal">
-        <div class="course-icon">🎨</div>
-        <span class="course-label">CREATIVE SKILLS</span>
-        <h3>Graphic Designing</h3>
-        <p>Discover visual design principles, layouts, typography and creative tools.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-      <article class="course-card reveal">
-        <div class="course-icon">🤖</div>
-        <span class="course-label">NEW TECHNOLOGY</span>
-        <h3>AI Tools</h3>
-        <p>Understand AI tools and explore responsible ways to use them for learning and work.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-      <article class="course-card reveal">
-        <div class="course-icon">📊</div>
-        <span class="course-label">PRODUCTIVITY</span>
-        <h3>Computer Skills</h3>
-        <p>Build familiarity with essential computer applications and digital workflows.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-      <article class="course-card reveal">
-        <div class="course-icon">✍️</div>
-        <span class="course-label">COMMUNICATION</span>
-        <h3>Communication Skills</h3>
-        <p>Improve writing, presentation and everyday professional communication.</p>
-        <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
-      </article>
-
-    </div>
-
-    <div class="center-btn">
-      <a href="#contact" class="btn btn-outline">View Learning Details →</a>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- LEARNING METHOD -->
-<section class="section">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <span class="eyebrow">OUR LEARNING APPROACH</span>
-      <h2>A Simple Way to <span class="gold-text">Keep Growing</span></h2>
-      <p>Follow a simple learning process at your own pace.</p>
-    </div>
-
-    <div class="process-grid">
-
-      <div class="process-item reveal">
-        <span class="process-number">01</span>
-        <h3>Choose Your Skill</h3>
-        <p>Start with a learning area that matches your interests and goals.</p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">02</span>
-        <h3>Learn Step by Step</h3>
-        <p>Understand the concepts through organized learning material.</p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">03</span>
-        <h3>Practice Regularly</h3>
-        <p>Apply what you learn and work on practical activities.</p>
-      </div>
-
-      <div class="process-item reveal">
-        <span class="process-number">04</span>
-        <h3>Track Your Progress</h3>
-        <p>Review your learning and identify areas where you can improve.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- PLANS -->
-<section class="section section-alt" id="plans">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <span class="eyebrow">LEARNING OPTIONS</span>
-      <h2>Choose Your <span class="gold-text">Learning Plan</span></h2>
-      <p>Plan details and pricing will be published after the programs are finalized.</p>
-    </div>
-
-    <div class="plan-grid">
-
-      <div class="plan-card reveal">
-        <span class="plan-label">START LEARNING</span>
-        <h3>Basic Plan</h3>
-        <p>For learners who want to explore available learning resources.</p>
-        <ul>
-          <li>Access to included resources</li>
-          <li>Self-paced learning</li>
-          <li>Learning area overview</li>
-        </ul>
-        <a href="#contact" class="btn btn-outline full-btn">Ask About This Plan</a>
-      </div>
-
-      <div class="plan-card featured reveal">
-        <span class="popular-tag">FEATURED OPTION</span>
-        <span class="plan-label">DEEPER LEARNING</span>
-        <h3>Advanced Plan</h3>
-        <p>For learners interested in structured learning programs.</p>
-        <ul>
-          <li>Program-based learning</li>
-          <li>Practical activities where available</li>
-          <li>Progress guidance where available</li>
-        </ul>
-        <a href="#contact" class="btn full-btn">Ask About This Plan</a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- WHY US -->
-<section class="section">
-  <div class="container why-grid">
-
-    <div class="why-content reveal">
-      <span class="eyebrow">WHY GROW UP SKILL?</span>
-      <h2>Make Learning a Part of Your <span class="gold-text">Journey</span></h2>
-      <p>
-        Our aim is to make digital learning easier to explore
-        through clear resources, practical learning and a
-        supportive learning experience.
-      </p>
-
-      <div class="why-point">
-        <span>✓</span>
-        <div>
-          <strong>Learning Focused</strong>
-          <p>Explore knowledge and skills with a clear learning direction.</p>
+        <div class="hero-points">
+          <span>✓ Practical Learning</span>
+          <span>✓ Skill Development</span>
+          <span>✓ Learn at Your Pace</span>
         </div>
       </div>
 
-      <div class="why-point">
-        <span>✓</span>
-        <div>
-          <strong>Practical Approach</strong>
-          <p>Connect concepts with practice wherever possible.</p>
-        </div>
-      </div>
-
-      <div class="why-point">
-        <span>✓</span>
-        <div>
-          <strong>Continuous Improvement</strong>
-          <p>Keep learning, reviewing and improving over time.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="why-visual reveal">
-      <div class="why-circle">
-        <img src="assets/icons/icon-192.png" alt="GROW UP SKILL Logo">
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- FAQ -->
-<section class="section section-alt" id="faq">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <span class="eyebrow">NEED HELP?</span>
-      <h2>Frequently Asked <span class="gold-text">Questions</span></h2>
-      <p>Some useful information about GROW UP SKILL.</p>
-    </div>
-
-    <div class="faq-list">
-
-      <div class="faq-item">
-        <button class="faq-question">
-          What is GROW UP SKILL?
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          GROW UP SKILL is a digital learning platform concept focused on skill development, practical learning and continuous improvement.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          What can I learn here?
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Learning areas may include web development, digital marketing, graphic designing, AI tools, computer skills and communication skills. Availability will depend on published programs.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          Can I learn at my own pace?
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Self-paced learning will be available for programs that support it. Check the details of each program before joining.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          How can I contact the team?
-          <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Use the contact section on this page to send an enquiry.
+      <div class="hero-visual reveal">
+        <div class="hero-glow"></div>
+        <div class="hero-banner">
+          <img
+            src="assets/image.jpg"
+            alt="GROW UP SKILL learning platform"
+            class="hero-banner-img"
+            id="homeBanner"
+          >
         </div>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- BRAND STRIP -->
+  <section class="brand-strip">
+    <div class="marquee">
+      <div class="marquee-track">
 
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="container">
+        <div class="marquee-content">
+          <span>LEARN</span><i>✦</i>
+          <span>PRACTICE</span><i>✦</i>
+          <span>IMPROVE</span><i>✦</i>
+          <span>CREATE</span><i>✦</i>
+          <span>INNOVATE</span><i>✦</i>
+          <span>GROW</span><i>✦</i>
+          <span>ACHIEVE</span><i>✦</i>
+          <span>SUCCEED</span><i>✦</i>
+        </div>
 
-    <div class="section-heading reveal">
-      <span class="eyebrow">LET'S CONNECT</span>
-      <h2>Start Your <span class="gold-text">Learning Journey</span></h2>
-      <p>Have a question or want to know more? Send an enquiry.</p>
+        <div class="marquee-content" aria-hidden="true">
+          <span>LEARN</span><i>✦</i>
+          <span>PRACTICE</span><i>✦</i>
+          <span>IMPROVE</span><i>✦</i>
+          <span>CREATE</span><i>✦</i>
+          <span>INNOVATE</span><i>✦</i>
+          <span>GROW</span><i>✦</i>
+          <span>ACHIEVE</span><i>✦</i>
+          <span>SUCCEED</span><i>✦</i>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="contact-grid">
+  <!-- INTRO -->
+  <section class="section" id="about">
+    <div class="container">
 
-      <div class="contact-info reveal">
-        <h3>Connect With Us</h3>
+      <div class="section-heading reveal">
+        <span class="eyebrow">WELCOME TO GROW UP SKILL</span>
+        <h2>Skills That Help You <span class="gold-text">Move Forward</span></h2>
         <p>
-          Get in touch for information about learning areas,
-          available programs and the platform.
+          Learning is not just about watching lessons.
+          It is about understanding, practicing and improving every day.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+
+        <div class="intro-card reveal">
+          <div class="icon-box">📚</div>
+          <h3>Learn</h3>
+          <p>Explore structured learning resources and understand useful concepts step by step.</p>
+        </div>
+
+        <div class="intro-card reveal">
+          <div class="icon-box">💻</div>
+          <h3>Practice</h3>
+          <p>Apply your knowledge through practical activities and personal projects.</p>
+        </div>
+
+        <div class="intro-card reveal">
+          <div class="icon-box">🚀</div>
+          <h3>Grow</h3>
+          <p>Improve your skills, confidence and readiness for new opportunities.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="section section-alt" id="courses">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
+        <h2>Explore Our <span class="gold-text">Learning Areas</span></h2>
+        <p>Discover learning areas and choose what you want to explore.</p>
+      </div>
+
+      <div class="course-grid">
+
+        <article class="course-card reveal">
+          <div class="course-icon">🌐</div>
+          <span class="course-label">DIGITAL SKILLS</span>
+          <h3>Web Development</h3>
+          <p>Explore HTML, CSS, JavaScript and the fundamentals of building websites.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon">📈</div>
+          <span class="course-label">ONLINE BUSINESS</span>
+          <h3>Digital Marketing</h3>
+          <p>Learn about content, online platforms, audience engagement and marketing basics.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon">🎨</div>
+          <span class="course-label">CREATIVE SKILLS</span>
+          <h3>Graphic Designing</h3>
+          <p>Discover visual design principles, layouts, typography and creative tools.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon">🤖</div>
+          <span class="course-label">NEW TECHNOLOGY</span>
+          <h3>AI Tools</h3>
+          <p>Understand AI tools and explore responsible ways to use them for learning and work.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon">📊</div>
+          <span class="course-label">PRODUCTIVITY</span>
+          <h3>Computer Skills</h3>
+          <p>Build familiarity with essential computer applications and digital workflows.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+        <article class="course-card reveal">
+          <div class="course-icon">✍️</div>
+          <span class="course-label">COMMUNICATION</span>
+          <h3>Communication Skills</h3>
+          <p>Improve writing, presentation and everyday professional communication.</p>
+          <a href="#contact" class="text-link">Explore Learning <span>→</span></a>
+        </article>
+
+      </div>
+
+      <div class="center-btn">
+        <a href="#contact" class="btn btn-outline">View Learning Details →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEARNING METHOD -->
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">OUR LEARNING APPROACH</span>
+        <h2>A Simple Way to <span class="gold-text">Keep Growing</span></h2>
+        <p>Follow a simple learning process at your own pace.</p>
+      </div>
+
+      <div class="process-grid">
+
+        <div class="process-item reveal">
+          <span class="process-number">01</span>
+          <h3>Choose Your Skill</h3>
+          <p>Start with a learning area that matches your interests and goals.</p>
+        </div>
+
+        <div class="process-item reveal">
+          <span class="process-number">02</span>
+          <h3>Learn Step by Step</h3>
+          <p>Understand the concepts through organized learning material.</p>
+        </div>
+
+        <div class="process-item reveal">
+          <span class="process-number">03</span>
+          <h3>Practice Regularly</h3>
+          <p>Apply what you learn and work on practical activities.</p>
+        </div>
+
+        <div class="process-item reveal">
+          <span class="process-number">04</span>
+          <h3>Track Your Progress</h3>
+          <p>Review your learning and identify areas where you can improve.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="section section-alt" id="plans">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">LEARNING OPTIONS</span>
+        <h2>Choose Your <span class="gold-text">Learning Plan</span></h2>
+        <p>Plan details and pricing will be published after the programs are finalized.</p>
+      </div>
+
+      <div class="plan-grid">
+
+        <div class="plan-card reveal">
+          <span class="plan-label">START LEARNING</span>
+          <h3>Basic Plan</h3>
+          <p>For learners who want to explore available learning resources.</p>
+          <ul>
+            <li>Access to included resources</li>
+            <li>Self-paced learning</li>
+            <li>Learning area overview</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline full-btn">Ask About This Plan</a>
+        </div>
+
+        <div class="plan-card featured reveal">
+          <span class="popular-tag">FEATURED OPTION</span>
+          <span class="plan-label">DEEPER LEARNING</span>
+          <h3>Advanced Plan</h3>
+          <p>For learners interested in structured learning programs.</p>
+          <ul>
+            <li>Program-based learning</li>
+            <li>Practical activities where available</li>
+            <li>Progress guidance where available</li>
+          </ul>
+          <a href="#contact" class="btn full-btn">Ask About This Plan</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section">
+    <div class="container why-grid">
+
+      <div class="why-content reveal">
+        <span class="eyebrow">WHY GROW UP SKILL?</span>
+        <h2>Make Learning a Part of Your <span class="gold-text">Journey</span></h2>
+        <p>
+          Our aim is to make digital learning easier to explore
+          through clear resources, practical learning and a
+          supportive learning experience.
         </p>
 
-        <div class="contact-detail">
-          <span>✉</span>
+        <div class="why-point">
+          <span>✓</span>
           <div>
-            <strong>Email</strong>
-            <p>krishgaurav2007@gmail.com</p>
+            <strong>Learning Focused</strong>
+            <p>Explore knowledge and skills with a clear learning direction.</p>
           </div>
         </div>
 
-        <div class="contact-detail">
-          <span>☎</span>
+        <div class="why-point">
+          <span>✓</span>
           <div>
-            <strong>Phone / WhatsApp</strong>
-            <p>+91 9135766040</p>
+            <strong>Practical Approach</strong>
+            <p>Connect concepts with practice wherever possible.</p>
           </div>
         </div>
 
-        <div class="contact-detail">
-          <span>⌖</span>
+        <div class="why-point">
+          <span>✓</span>
           <div>
-            <strong>Location</strong>
-            <p>India</p>
+            <strong>Continuous Improvement</strong>
+            <p>Keep learning, reviewing and improving over time.</p>
           </div>
         </div>
       </div>
 
-      <form class="contact-form reveal" id="contactForm">
-
-        <label for="name">Your Name</label>
-        <input id="name" name="name" type="text" placeholder="Enter your name" required>
-
-        <label for="email">Email Address</label>
-        <input id="email" name="email" type="email" placeholder="Enter your email" required>
-
-        <label for="subject">What would you like to know?</label>
-        <select id="subject" name="subject" required>
-          <option value="">Select an option</option>
-          <option>Courses and Learning</option>
-          <option>Plans and Pricing</option>
-          <option>General Enquiry</option>
-          <option>Other</option>
-        </select>
-
-        <label for="message">Your Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
-
-        <button class="btn full-btn" type="submit">Send Enquiry →</button>
-
-        <p class="form-note" id="formNote">
-          Demo form: connect a backend or official contact service to receive enquiries.
-        </p>
-
-      </form>
+      <div class="why-visual reveal">
+        <div class="why-circle">
+          <img src="assets/icons/icon-192.png" alt="GROW UP SKILL Logo">
+        </div>
+      </div>
 
     </div>
+  </section>
+
+  <!-- PERMANENT LEARNER REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="eyebrow">OUR LEARNER REVIEWS</span>
+      <h2>What People Say About <span class="gold-text">GROW UP SKILL</span></h2>
+      <p>
+        Your experience matters to us. Share your feedback and help
+        us make GROW UP SKILL better.
+      </p>
+    </div>
+
+    <!-- REVIEW HIGHLIGHTS -->
+    <div class="review-highlights">
+
+      <div class="review-highlight-card">
+        <span class="review-highlight-icon">📚</span>
+        <h3>Easy Learning</h3>
+        <p>Explore digital skills through a simple and organized learning experience.</p>
+      </div>
+
+      <div class="review-highlight-card">
+        <span class="review-highlight-icon">💻</span>
+        <h3>Practical Skills</h3>
+        <p>Focus on useful knowledge, practice and skill development.</p>
+      </div>
+
+      <div class="review-highlight-card">
+        <span class="review-highlight-icon">🚀</span>
+        <h3>Growth Mindset</h3>
+        <p>Keep learning, improving and moving towards your goals.</p>
+      </div>
+
+    </div>
+
+    <!-- REAL REVIEWS WILL APPEAR HERE -->
+    <div class="reviews-list-heading">
+      <div>
+        <span class="eyebrow">LEARNER EXPERIENCES</span>
+        <h3>Reviews & Feedback</h3>
+      </div>
+      <span class="review-count" id="reviewCount">0 Reviews</span>
+    </div>
+
+    <div class="reviews-grid" id="reviewsGrid">
+      <div class="review-empty-card">
+        <div class="review-empty-icon">⭐</div>
+        <h3>Be the First to Review!</h3>
+        <p>
+          We are waiting to hear about your experience.
+          Share your honest feedback with us.
+        </p>
+      </div>
+    </div>
+
+    <!-- WRITE REVIEW -->
+    <div class="write-review-card">
+      <div class="write-review-content">
+        <span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+        <h3>How Was Your Experience?</h3>
+        <p>
+          Your honest feedback helps us improve our platform
+          and learning experience.
+        </p>
+      </div>
+
+      <a href="contact.html" class="btn">
+        Write a Review →
+      </a>
+    </div>
+
+    <p class="review-disclaimer">
+      Reviews are displayed only after verification.
+      We value genuine learner experiences.
+    </p>
+
   </div>
 </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">NEED HELP?</span>
+        <h2>Frequently Asked <span class="gold-text">Questions</span></h2>
+        <p>Some useful information about GROW UP SKILL.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is GROW UP SKILL?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            GROW UP SKILL is a digital learning platform concept focused on skill development, practical learning and continuous improvement.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What can I learn here?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Learning areas may include web development, digital marketing, graphic designing, AI tools, computer skills and communication skills. Availability will depend on published programs.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Can I learn at my own pace?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Self-paced learning will be available for programs that support it. Check the details of each program before joining.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            How can I contact the team?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Use the contact section on this page to send an enquiry.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">LET'S CONNECT</span>
+        <h2>Start Your <span class="gold-text">Learning Journey</span></h2>
+        <p>Have a question or want to know more? Send an enquiry.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <h3>Connect With Us</h3>
+          <p>
+            Get in touch for information about learning areas,
+            available programs and the platform.
+          </p>
+
+          <div class="contact-detail">
+            <span>✉</span>
+            <div>
+              <strong>Email</strong>
+              <p>krishgaurav2007@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>☎</span>
+            <div>
+              <strong>Phone / WhatsApp</strong>
+              <p>+91 9135766040</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>⌖</span>
+            <div>
+              <strong>Location</strong>
+              <p>India</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+
+          <label for="name">Your Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="Enter your email" required>
+
+          <label for="subject">What would you like to know?</label>
+          <select id="subject" name="subject" required>
+            <option value="">Select an option</option>
+            <option>Courses and Learning</option>
+            <option>Plans and Pricing</option>
+            <option>General Enquiry</option>
+            <option>Other</option>
+          </select>
+
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+
+          <button class="btn full-btn" type="submit">Send Enquiry →</button>
+
+          <p class="form-note" id="formNote">
+            Demo form: connect a backend or official contact service to receive enquiries.
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
 
 </main>
-
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -576,7 +881,6 @@
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
         <a href="student-dashboard.html">Student Dashboard</a>
-        
       </div>
 
       <div>
@@ -592,7 +896,6 @@
         <h3>Important</h3>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms & Conditions</a>
-        <a href="terms-and-conditions.html">Terms & Conditions</a>
         <a href="refund-policy.html">Refund Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
         <a href="faq.html">FAQs</a>
@@ -602,20 +905,192 @@
 
     <div class="footer-bottom">
       <p>© <span id="year"></span> GROW UP SKILL. All Rights Reserved.</p>
-      <p>DEVELOPED BY AADITYA GAURAV</p> 
-      <a href="https://aadityadesign-in.github.io/BuildWithAaditya/" target="_blank">Visit My Website</a>
+      <p>DEVELOPED BY AADITYA GAURAV</p>
+      <a href="https://aadityadesign-in.github.io/BuildWithAaditya/" target="_blank" rel="noopener noreferrer">Visit My Website</a>
     </div>
 
   </div>
 </footer>
 
-
+<!-- EXISTING PROJECT SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/main.js"></script>
 <script src="js/homepage.js"></script>
-
 <script src="./js/pwa-register.js"></script>
+
+<!-- MOBILE MENU -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  if (!menuBtn || !navLinks) return;
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuBtn.textContent = "☰";
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
+    });
+  });
+});
+</script>
+<style>
+/* PERMANENT REVIEWS SECTION */
+
+.reviews-section {
+  overflow: hidden;
+}
+
+.review-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 40px 0 65px;
+}
+
+.review-highlight-card {
+  padding: 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255,255,255,.035);
+  transition: .3s ease;
+}
+
+.review-highlight-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold, #f2c66d);
+}
+
+.review-highlight-icon {
+  display: inline-flex;
+  font-size: 32px;
+  margin-bottom: 17px;
+}
+
+.review-highlight-card h3 {
+  margin-bottom: 10px;
+}
+
+.review-highlight-card p {
+  line-height: 1.8;
+  opacity: .78;
+  margin: 0;
+}
+
+.reviews-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.reviews-list-heading h3 {
+  margin: 8px 0 0;
+  font-size: 25px;
+}
+
+.review-count {
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 13px;
+  color: var(--gold, #f2c66d);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-empty-card {
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  background: rgba(255,255,255,.025);
+}
+
+.review-empty-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.review-empty-card p {
+  max-width: 450px;
+  margin: 10px auto 0;
+  line-height: 1.8;
+  opacity: .75;
+}
+
+.write-review-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 35px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    rgba(242,198,109,.09),
+    rgba(255,255,255,.025)
+  );
+}
+
+.write-review-content h3 {
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.write-review-content p {
+  margin: 0;
+  line-height: 1.7;
+  opacity: .78;
+}
+
+.review-disclaimer {
+  text-align: center;
+  font-size: 12px;
+  opacity: .6;
+  margin-top: 20px;
+}
+
+@media(max-width: 768px) {
+  .review-highlights,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .write-review-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px;
+  }
+
+  .reviews-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
 
 </body>
 </html>
