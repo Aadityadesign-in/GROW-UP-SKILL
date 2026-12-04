@@ -1881,7 +1881,7 @@
       return;
     }
 
-    const url = new URL("signup.html", location.href);
+    const url = new URL("plans.html", location.href);
     url.searchParams.set("ref", code);
 
     host.innerHTML = `
